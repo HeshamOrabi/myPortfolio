@@ -4,10 +4,12 @@
 from pathlib import Path
 from html import escape
 import base64
+import datetime
 import hashlib
 import os
 import re
 import shutil
+import subprocess
 
 INLINE_SCRIPT_RE = re.compile(
     r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", re.DOTALL | re.IGNORECASE
@@ -27,6 +29,9 @@ FILES = (
     "ar/site.webmanifest",
     "robots.txt",
     "sitemap.xml",
+    "llms.txt",
+    # IndexNow key file: Bing, Yandex and others fetch it to verify URL submissions.
+    "3620f4bd7ad453e5d606f1ae788e0f0d.txt",
     "site.webmanifest",
     "google89f5d47728259c41.html",
     ".well-known/security.txt",
@@ -37,7 +42,9 @@ FILES = (
     "js/analytics.js",
     "fonts/NotoSansArabic-Regular.woff2",
     "fonts/NotoSansArabic-OFL.txt",
+    "images/hesham-orabi-portrait.avif",
     "images/hesham-orabi-portrait.webp",
+    "images/hesham-orabi-portrait-mobile.avif",
     "images/hesham-orabi-portrait-mobile.webp",
     "images/avatar.webp",
     "images/logo-128.webp",
@@ -84,6 +91,56 @@ def normalize_search_console_token(raw: str) -> str:
         return value
 
     return ""
+
+
+# Each sitemap URL takes its <lastmod> from the page that renders it.
+SITEMAP_SOURCES = {
+    "https://heshamorabi.com/": "index.html",
+    "https://heshamorabi.com/ar/": "ar/index.html",
+    "https://heshamorabi.com/privacy/": "privacy/index.html",
+    "https://heshamorabi.com/ar/privacy/": "ar/privacy/index.html",
+}
+
+SITEMAP_URL_RE = re.compile(
+    r"(<loc>(?P<loc>[^<]+)</loc>.*?<lastmod>)(?P<date>[^<]*)(</lastmod>)", re.DOTALL
+)
+
+
+def source_last_modified(relative: str) -> str:
+    """Date the page last changed: today if it has uncommitted edits, else its
+    last commit date. Returns '' when git is unavailable (e.g. no history)."""
+    try:
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--", relative],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        ).stdout.strip()
+        if dirty:
+            return datetime.date.today().isoformat()
+        return subprocess.run(
+            ["git", "log", "-1", "--format=%cs", "--", relative],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return ""
+
+
+def stamp_sitemap(content: str) -> str:
+    """Keep <lastmod> honest; fall back to the committed value without git."""
+
+    def replace(match: re.Match) -> str:
+        source = SITEMAP_SOURCES.get(match.group("loc"))
+        date = source_last_modified(source) if source else ""
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+            date = match.group("date")
+        return f"{match.group(1)}{date}{match.group(4)}"
+
+    return SITEMAP_URL_RE.sub(replace, content)
+
+
+def stamp_footer_year(content: str) -> str:
+    """Render the year into the HTML so it shows without JavaScript too."""
+    year = str(datetime.date.today().year)
+    return content.replace("<span data-year></span>", f"<span data-year>{year}</span>")
 
 
 def verify_csp_script_hashes() -> int:
@@ -156,16 +213,29 @@ def main() -> None:
                 )
             destination.write_text(content, encoding="utf-8")
         elif relative in {"index.html", "ar/index.html"}:
-            verification = ""
+            content = source.read_text(encoding="utf-8")
             if search_console_token:
-                verification = (
+                content = content.replace(
+                    "<!-- GOOGLE_SITE_VERIFICATION -->",
                     f'<meta name="google-site-verification" '
-                    f'content="{escape(search_console_token, quote=True)}">'
+                    f'content="{escape(search_console_token, quote=True)}">',
                 )
-            content = source.read_text(encoding="utf-8").replace(
-                "<!-- GOOGLE_SITE_VERIFICATION -->", verification
-            )
-            destination.write_text(content, encoding="utf-8")
+            else:
+                # Remove the whole placeholder line, indentation included,
+                # so no whitespace-only line is left behind.
+                content = re.sub(
+                    r"^[ \t]*<!-- GOOGLE_SITE_VERIFICATION -->\r?\n",
+                    "",
+                    content,
+                    flags=re.MULTILINE,
+                )
+            destination.write_text(stamp_footer_year(content), encoding="utf-8")
+        elif relative.endswith(".html"):
+            content = source.read_text(encoding="utf-8")
+            destination.write_text(stamp_footer_year(content), encoding="utf-8")
+        elif relative == "sitemap.xml":
+            content = source.read_text(encoding="utf-8")
+            destination.write_text(stamp_sitemap(content), encoding="utf-8")
         else:
             shutil.copy2(source, destination)
 

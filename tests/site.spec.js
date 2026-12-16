@@ -142,6 +142,51 @@ test.describe("production bundle integrity", () => {
     expect(sitemap).toContain('hreflang="en"');
     expect(sitemap).toContain('hreflang="x-default"');
   });
+
+  test("sitemap lastmod values are real ISO dates", async () => {
+    const dates = [...readDist("sitemap.xml").matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map(
+      (match) => match[1]
+    );
+    expect(dates).toHaveLength(4);
+    for (const date of dates) {
+      expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(Number.isNaN(Date.parse(date))).toBe(false);
+    }
+  });
+
+  test("llms.txt and the IndexNow key ship at the site root", async () => {
+    const llms = readDist("llms.txt");
+    expect(llms.startsWith("# Hesham Orabi\n")).toBe(true);
+    expect(llms).toContain("https://heshamorabi.com/ar/");
+
+    const key = "3620f4bd7ad453e5d606f1ae788e0f0d";
+    expect(readDist(`${key}.txt`).trim()).toBe(key);
+  });
+
+  test("footer year is rendered without JavaScript", async () => {
+    const year = String(new Date().getFullYear());
+    for (const relative of [
+      "index.html",
+      "ar/index.html",
+      "privacy/index.html",
+      "ar/privacy/index.html"
+    ]) {
+      expect(readDist(relative), relative).toContain(`<span data-year>${year}</span>`);
+    }
+  });
+
+  test("hero portrait offers AVIF before WebP on both home pages", async () => {
+    for (const relative of ["index.html", "ar/index.html"]) {
+      const html = readDist(relative);
+      const avif = html.indexOf('hesham-orabi-portrait.avif" type="image/avif"');
+      const webp = html.indexOf('hesham-orabi-portrait.webp" type="image/webp"');
+      expect(avif, relative).toBeGreaterThan(-1);
+      expect(webp, relative).toBeGreaterThan(avif);
+      expect(html, relative).toContain('hesham-orabi-portrait-mobile.avif" type="image/avif"');
+      expect(fs.existsSync(path.join(DIST, "images/hesham-orabi-portrait.avif"))).toBeTruthy();
+      expect(fs.existsSync(path.join(DIST, "images/hesham-orabi-portrait-mobile.avif"))).toBeTruthy();
+    }
+  });
 });
 
 test.describe("SEO and language metadata", () => {

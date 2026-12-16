@@ -1,0 +1,51 @@
+# Hesham Orabi
+
+> Odoo techno-functional consultant and ERP project manager based in Riyadh, Saudi Arabia. Delivers Odoo 18 and 19 Enterprise implementations in Saudi Arabia and Egypt, with IT infrastructure and tenders as a supporting specialization.
+
+Bachelor's in Electrical Engineering (Computer Engineering specialization), with more than ten years of IT, infrastructure and business-systems work across Egypt and Saudi Arabia. Works in Arabic (native) and English (professional).
+
+## Profile
+
+- [English profile](https://heshamorabi.com/): case studies, roles, services, delivery method, expertise and contact details
+- [الملف الشخصي بالعربية / Arabic profile](https://heshamorabi.com/ar/): the same profile in Arabic
+
+## Services
+
+- Odoo techno-functional consulting: process mapping and fit-gap through configuration, testing, data migration, training and go-live, including custom modules
+- ERP project management: end-to-end implementation ownership from scope through cutover and handover, covering stakeholders, risk and change control
+- IT infrastructure and tenders (supporting specialization): site scoping, BOQs and tender documents, plus field oversight and handover
+
+## Selected deliveries
+
+- Multi-company Odoo 19 Enterprise, Riyadh holding group: four subsidiaries, 50+ users. Core system live; rollout and optimization ongoing. Accounting, sales and purchase, projects and timesheets, MRP, inventory and barcode, subscriptions, and custom BOQ, tender and cost-control modules.
+- Multi-branch Saudi retailer, Odoo 18 Enterprise: 4-10 branches, 25-50 users. First go-live four months after configuration began. Sales, purchase, inventory, POS, accounting, CRM, HR and website/eCommerce.
+- Saudi contracting company, Odoo 18 Enterprise: more than 50 users or more than five locations. 90% reduction in stock discrepancy after go-live, measured by comparing annual physical counts with system quantities.
+- Saudi Ministry of Tourism sites, Makkah and Madinah (infrastructure, not Odoo): managed delivery through a contractor, covering structured cabling, switching and routing, Wi-Fi, servers and storage, firewall and network security, and CCTV.
+
+## Experience
+
+- 2026: IT Infrastructure & ERP Project Manager, multi-industry holding group, Riyadh. Leads the live Odoo 19 Enterprise environment across four subsidiaries.
+- 2023-2025: IT Operations Engineer & Odoo Functional Consultant, ROCKAL For Insulation Materials, Cairo. Odoo and IT operations for 200+ users; about 20% fewer order-processing errors, 35% faster incident resolution, 25% less downtime and 15+ staff hours saved weekly.
+- Earlier: IT, infrastructure and business-systems work in Egypt and Saudi Arabia.
+
+## Expertise
+
+- Odoo and ERP: Odoo 18 and 19 Enterprise; accounting, sales, purchase; inventory, barcode, MRP; project, POS, CRM, HR; subscriptions; custom BOQ, tender and cost-control modules
+- Technical delivery: Python and Odoo ORM; XML views, reports and security; PostgreSQL; REST and XML-RPC APIs; custom modules; migration and upgrades; Odoo.sh; Linux and Docker
+- Saudi localization: ZATCA e-invoicing Phase 1 and Phase 2; Saudi VAT; HRSD; GOSI; Saudi payroll; Wage Protection System (WPS)
+- Infrastructure and procurement: server and network planning; BOQ preparation; cost estimation; tender specifications; RFP/RFQ; vendor evaluation
+
+## Availability
+
+Based in Riyadh with a transferable Iqama. Open to relocation within Saudi Arabia, GCC opportunities and remote work. Availability to be discussed.
+
+## Contact
+
+- Email: Dev@heshamorabi.com (professional enquiries)
+- WhatsApp: +966 53 711 6359 (Saudi Arabia, primary), +20 100 585 9416 (Egypt)
+- [LinkedIn](https://www.linkedin.com/in/orabiofficial/)
+- [X](https://x.com/officialOrabi)
+
+## Optional
+
+- [Privacy notice](https://heshamorabi.com/privacy/)

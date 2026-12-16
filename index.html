@@ -41,8 +41,8 @@
   <link rel="icon" href="images/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preload" as="image" href="images/hesham-orabi-portrait.webp" media="(min-width: 640px)" fetchpriority="high">
-  <link rel="preload" as="image" href="images/hesham-orabi-portrait-mobile.webp" media="(max-width: 639px)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hesham-orabi-portrait.avif" type="image/avif" media="(min-width: 640px)" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hesham-orabi-portrait-mobile.avif" type="image/avif" media="(max-width: 639px)" fetchpriority="high">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/main.css">
   <noscript><link rel="stylesheet" href="css/no-script.css"></noscript>
@@ -148,7 +148,9 @@
     </div>
 
     <picture class="portrait anim-rise-in">
-      <source media="(min-width: 640px)" srcset="images/hesham-orabi-portrait.webp" width="914" height="1448">
+      <source media="(min-width: 640px)" srcset="images/hesham-orabi-portrait.avif" type="image/avif" width="914" height="1448">
+      <source media="(min-width: 640px)" srcset="images/hesham-orabi-portrait.webp" type="image/webp" width="914" height="1448">
+      <source srcset="images/hesham-orabi-portrait-mobile.avif" type="image/avif" width="567" height="898">
       <img src="images/hesham-orabi-portrait-mobile.webp" alt="Portrait of Hesham Orabi" width="567" height="898" decoding="sync" fetchpriority="high">
     </picture>
 
@@ -205,7 +207,7 @@
       </svg>
     </button>
 
-    <nav class="lang-switch lang-switch--drawer" aria-label="Language">
+    <nav class="lang-switch lang-switch--drawer" aria-label="Language (menu)">
       <a href="/" hreflang="en" lang="en" aria-current="page">EN</a>
       <span aria-hidden="true">/</span>
       <a href="/ar/" hreflang="ar" lang="ar" data-lang-switch="ar">العربية</a>
@@ -223,7 +225,7 @@
     </nav>
 
     <p class="drawer-label" data-label="find">Find Me</p>
-    <nav class="drawer-social" aria-label="Social profiles">
+    <nav class="drawer-social" aria-label="Social profiles (menu)">
       <a href="https://www.linkedin.com/in/orabiofficial/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://x.com/officialOrabi" target="_blank" rel="noopener noreferrer">X</a>
     </nav>
